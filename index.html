@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ascensor Futurista - Álgebra Booleana</title>
+
+<style>
+body {
+  background: #030510;
+  font-family: 'Segoe UI', sans-serif;
+  color: #00eaff;
+  text-align: center;
+}
+
+h1 { text-shadow: 0 0 12px #00eaff; }
+
+#torre {
+  width: 200px;
+  height: 420px;
+  border: 3px solid #00eaff;
+  margin: 30px auto;
+  position: relative;
+  box-shadow: 0 0 25px #00eaff;
+}
+
+#ascensor {
+  width: 120px;
+  height: 120px;
+  background: #00131f;
+  border: 2px solid #00eaff;
+  position: absolute;
+  bottom: 0;
+  left: 40px;
+  transition: transform 1s ease;
+}
+
+.persona {
+  width: 35px;
+  height: 60px;
+  background: #ff00ff;
+  border-radius: 10px;
+  position: absolute;
+  bottom: -5px;
+  left: -60px;
+  animation: mover 3s infinite alternate;
+  box-shadow: 0 0 15px #ff00ff;
+}
+
+@keyframes mover {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(40px); }
+}
+
+.puerta {
+  width: 50%;
+  height: 100%;
+  background: #003648;
+  position: absolute;
+  top: 0;
+  transition: 0.8s;
+}
+.izq { left: 0; }
+.der { right: 0; }
+
+.abrir { transform: translateX(-50px); }
+.abrir + .der { transform: translateX(50px); }
+
+.btn {
+  border: 2px solid #00eaff;
+  padding: 10px 25px;
+  background: transparent;
+  color: #00eaff;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 10px;
+  transition: .4s;
+}
+.btn:hover { background: #00eaff; color: #000; }
+
+#panel {
+  margin-top: 15px;
+  font-size: 18px;
+  padding: 8px;
+  border: 2px solid #00eaff;
+  width: 200px;
+  margin: 20px auto;
+  text-shadow: 0 0 10px #00aaff;
+}
+
+.alerta {
+  color: #ff3344;
+  text-shadow: 0 0 8px #ff3344;
+}
+</style>
+</head>
+<body>
+
+<h1>Ascensor Futurista - Lógica Booleana Mejorada</h1>
+
+<div id="panel">Estado: Puerta cerrada | Piso 1 | Peso Normal</div>
+
+<div id="torre">
+  <div id="ascensor">
+    <div class="puerta izq"></div>
+    <div class="puerta der"></div>
+  </div>
+  <div class="persona"></div>
+</div>
+
+<button class="btn" onclick="subir()">Subir (B)</button>
+<button class="btn" onclick="bajar()">Bajar (A)</button>
+<button class="btn" onclick="togglePuerta()">Abrir/Cerrar Puerta (E)</button>
+<button class="btn" onclick="togglePeso()">Añadir/Quitar Peso (P)</button>
+
+<script>
+let puertaAbierta = false;
+let sobrepeso = false;
+let piso = 1;
+
+function updatePanel(){
+  document.getElementById("panel").innerHTML =
+  `Estado: Puerta ${puertaAbierta ? "Abierta" : "Cerrada"} | Piso ${piso} | ` +
+  `${sobrepeso ? "<span class='alerta'>Sobrepeso</span>" : "Peso Normal"}`;
+}
+
+function togglePuerta(){
+  puertaAbierta = !puertaAbierta;
+  document.querySelector(".izq").classList.toggle("abrir");
+  document.querySelector(".der").classList.toggle("abrir");
+  updatePanel();
+}
+
+function togglePeso(){
+  sobrepeso = !sobrepeso;
+  updatePanel();
+}
+
+function subir(){
+  if(puertaAbierta || sobrepeso) return alert("Movimiento bloqueado (B · ¬E · ¬P)");
+  piso = 2;
+  document.getElementById("ascensor").style.transform = "translateY(-220px)";
+  updatePanel();
+}
+
+function bajar(){
+  if(puertaAbierta || sobrepeso) return alert("Movimiento bloqueado (A · ¬E · ¬P)");
+  piso = 1;
+  document.getElementById("ascensor").style.transform = "translateY(0px)";
+  updatePanel();
+}
+</script>
+
+</body>
+</html>
